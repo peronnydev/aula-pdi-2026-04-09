@@ -70,8 +70,21 @@ public class Main {
         BufferedImage image = ImageIO.read(new File("src/imgs/lena.png"));
         int limiar = 127;
 
-        BufferedImage imagemCinza = paraPB(image, "src/imgs/lena_pb.png");
+        BufferedImage imagemCinza = paraPB(image, "src/imgs/lena_cinza.png");
         BufferedImage imagemBinarizada = binarizacao(imagemCinza, limiar, "src/imgs/lena_bin.png");
+
+        JFrame frame = new JFrame("Lenna PhotoShow");
+
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+        ImageIcon imgCinza = new ImageIcon("src/imgs/lena_cinza.png");
+        ImageIcon imgBin = new ImageIcon("src/imgs/lena_bin.png");
+
+        JLabel label = new JLabel(imgBin);
+
+        frame.add(label);
+        frame.pack();
+        frame.setVisible(true);
 
 
     }
