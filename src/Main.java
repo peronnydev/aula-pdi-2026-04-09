@@ -1,6 +1,8 @@
 import javax.imageio.ImageIO;
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
@@ -81,8 +83,32 @@ public class Main {
         ImageIcon imgBin = new ImageIcon("src/imgs/lena_bin.png");
 
         JLabel label = new JLabel(imgBin);
+        frame.add(label, BorderLayout.CENTER);
 
-        frame.add(label);
+        JButton botaoCinza = new JButton("Ver cinza");
+        JButton botaoBinarizado = new JButton("Ver binarizada");
+
+        JPanel painel = new JPanel();
+        painel.add(botaoBinarizado);
+        painel.add(botaoCinza);
+
+        botaoCinza.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                label.setIcon(imgCinza);
+            }
+        });
+
+        botaoBinarizado.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                label.setIcon(imgBin);
+            }
+        });
+
+        frame.add(painel, BorderLayout.SOUTH);
+        frame.add(label, BorderLayout.CENTER);
+
         frame.pack();
         frame.setVisible(true);
 
